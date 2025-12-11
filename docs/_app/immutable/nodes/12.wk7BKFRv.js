@@ -1,4 +1,4 @@
-import{f as d,a as o}from"../chunks/lKDEWWev.js";import"../chunks/Bsvr4MW9.js";import{a1 as r,a5 as f,a0 as u,a6 as g,a7 as m,a8 as s,a3 as l,a4 as n}from"../chunks/BWXEKtp-.js";import{h as k}from"../chunks/Dt3W20dU.js";import{s as i}from"../chunks/C0QPEAEh.js";import{b as c}from"../chunks/CBKIKGTf.js";const z=!0,_=Object.freeze(Object.defineProperty({__proto__:null,prerender:z},Symbol.toStringTag,{value:"Module"}));var b=d(`<meta name="description" content="Read
+import{f as d,a as o}from"../chunks/lKDEWWev.js";import"../chunks/Bsvr4MW9.js";import{a1 as r,a5 as f,a0 as u,a6 as g,a7 as m,a8 as s,a3 as l,a4 as n}from"../chunks/BWXEKtp-.js";import{h as k}from"../chunks/Dt3W20dU.js";import{s as i}from"../chunks/C0QPEAEh.js";import{b as c}from"../chunks/Ci5A-EHY.js";const z=!0,_=Object.freeze(Object.defineProperty({__proto__:null,prerender:z},Symbol.toStringTag,{value:"Module"}));var b=d(`<meta name="description" content="Read
 our Privacy Policy for the AxelBase Salted Hash Generator – a fully client-side
 tool that collects no data and processes everything in your browser."/> <meta name="robots" content="index,
 follow"/> <meta property="og:title" content="Privacy
