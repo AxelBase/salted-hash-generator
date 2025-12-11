@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>AxelBase – Salted Hash Generator</title>
+        <link rel="icon" href="../../AxelLab-Logo.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Secure, client-side salted hash generator with a Pearl Gold theme." />
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+        
+		<link href="../../_app/immutable/assets/0.RrZzkA4Z.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/7.DB1iPs_9.css" rel="stylesheet">
+		<link rel="modulepreload" href="../../_app/immutable/entry/start.DvSCK_O-.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BFDAWtrr.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BWXEKtp-.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CBKIKGTf.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/Vtu591eo.js">
+		<link rel="modulepreload" href="../../_app/immutable/entry/app.TN8brp7e.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/Cnwu48ZL.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/lKDEWWev.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/vr5QipzA.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/0.3yciBta8.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/Bsvr4MW9.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CKvasvt5.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/DyX22gtd.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/C0QPEAEh.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/cChAwZ0T.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/7.D8TxaKXa.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/Dt3W20dU.js"><!--1al8b51--><meta name="description" content="A practical explanation of how salting is implemented in the AxelBase tool: concatenating value and custom salt before SHA-256 hashing, with real examples."/> <meta name="robots" content="index, follow"/> <meta property="og:title" content="How Salting Works in Practice | AxelBase Blog"/> <meta property="og:description" content="A practical explanation of how salting is implemented in the AxelBase tool: concatenating value and custom salt before SHA-256 hashing, with real examples."/> <meta property="og:url" content="../../blog/posts/post3"/> <meta property="og:type" content="article"/> <meta name="twitter:card" content="summary_large_image"/><!----><title>How Salting Works in Practice | AxelBase Blog</title>
+    </head>
+    <body data-bs-theme="light">
+        <div style="display: contents"><!--[--><!--[--><!----><header class="fixed-top p-3 w-100 svelte-12qhfyh" style="pointer-events: none; z-index: 1040;"><nav class="container glass rounded-pill px-4 py-2 d-flex justify-content-between align-items-center shadow-sm svelte-12qhfyh" style="pointer-events: auto; max-width: 1200px;"><div class="d-flex align-items-center gap-3 svelte-12qhfyh"><a href="../../" class="d-flex align-items-center gap-2 logo-group text-decoration-none svelte-12qhfyh"><img src="../../AxelLab-Logo.ico" alt="AxelBase Logo" class="navbar-brand-logo svelte-12qhfyh"/> <span class="brand-text d-none d-sm-block svelte-12qhfyh">AxelBase</span></a> <div class="position-relative ms-2 svelte-12qhfyh"><button class="btn btn-coffee d-flex align-items-center gap-2 svelte-12qhfyh" aria-label="Support this project"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="coffee-icon svelte-12qhfyh"><path d="M12.35,22.2L12,22A10,10,0,0,1,2,12V10A2,2,0,0,1,4,8H7.2A5.13,5.13,0,0,1,12,3A5.13,5.13,0,0,1,16.8,8H20A2,2,0,0,1,22,10V12A10,10,0,0,1,12.35,22.2M4,10V12A8,8,0,0,0,12,20A8,8,0,0,0,20,12V10H16.8A5.11,5.11,0,0,1,12.5,5.12A5.15,5.15,0,0,1,7.2,10H4Z" class="svelte-12qhfyh"></path></svg> <span class="d-none d-md-inline svelte-12qhfyh">Buy me a coffee</span></button> <!--[!--><!--]--></div></div> <div class="d-flex align-items-center gap-3 svelte-12qhfyh"><ul class="nav d-none d-lg-flex align-items-center gap-1 m-0 svelte-12qhfyh"><li class="nav-item svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="../../">Home</a></li> <li class="nav-item svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="../../#about">About</a></li> <li class="nav-item svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="../../#how-to">How to use</a></li> <li class="nav-item svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="../../#faq">FAQ</a></li> <li class="nav-item ms-2 svelte-12qhfyh"><a class="btn btn-primary btn-sm px-3 svelte-12qhfyh" href="../../blog">Blog</a></li></ul> <button class="btn btn-theme-toggle svelte-12qhfyh" aria-label="Toggle dark mode"><!--[!--><i class="bi bi-moon-stars-fill text-secondary svelte-12qhfyh"></i><!--]--></button> <button class="navbar-toggler d-lg-none border-0 bg-transparent p-0 svelte-12qhfyh" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-label="Toggle mobile menu"><i class="bi bi-grid-fill fs-2 svelte-12qhfyh" style="color: var(--pearl-gold);"></i></button></div></nav> <div class="collapse navbar-collapse d-lg-none mt-2 container glass rounded-4 p-3 svelte-12qhfyh" id="mobileNav"><ul class="navbar-nav text-center gap-2 svelte-12qhfyh"><li class="nav-item svelte-12qhfyh"><a class="nav-link svelte-12qhfyh" href="../../">Home</a></li> <li class="nav-item svelte-12qhfyh"><a class="nav-link svelte-12qhfyh" href="../../#about">About</a></li> <li class="nav-item svelte-12qhfyh"><a class="nav-link svelte-12qhfyh" href="../../#how-to">How to use</a></li> <li class="nav-item svelte-12qhfyh"><a class="nav-link svelte-12qhfyh" href="../../#faq">FAQ</a></li> <li class="nav-item svelte-12qhfyh"><a class="nav-link svelte-12qhfyh" href="../../blog">Blog</a></li></ul></div></header> <main class="svelte-12qhfyh"><!--[--><!----><div class="container fade-in post-layout svelte-1al8b51" style="padding-top: 100px"><div class="breadcrumbs svelte-1al8b51"><a href="../../blog" class="svelte-1al8b51">Blog</a> <span>/</span> <p class="svelte-1al8b51">How Salting Works in Practice</p></div> <article class="prose svelte-1al8b51"><h1 class="svelte-1al8b51">How Salting Works in Practice</h1> <p class="post-meta svelte-1al8b51">Published: December 11, 2025</p> <p class="svelte-1al8b51">In practice, salting is a simple yet effective process: a unique string is combined with the original input before hashing. The AxelBase Salted Hash Generator demonstrates this clearly by allowing users to provide both a value and a custom salt, then concatenating them in the order value followed by salt before applying SHA-256.</p> <p class="svelte-1al8b51">The concatenation step is crucial. The tool takes the exact string entered as the value, appends the exact string entered as the salt without any separators, and feeds the combined result into the cryptographic function. This direct approach ensures predictability during verification while maintaining security through uniqueness.</p> <h2 class="svelte-1al8b51">Step-by-Step Process</h2> <p class="svelte-1al8b51">When you enter "hello" as the value and "world" as the salt, the generator creates the string "helloworld". This combined string is then processed by SHA-256, resulting in a consistent 64-character hexadecimal hash. The same inputs will always produce the same output, allowing reliable verification.</p> <p class="svelte-1al8b51">This deterministic behavior is essential. In real systems, the stored salt is reused exactly during login attempts to recreate the identical hash for comparison. The custom salt feature in this utility lets users experiment with different salts to observe how even small changes dramatically alter the final hash.</p> <h3 class="svelte-1al8b51">Practical Examples</h3> <ul class="svelte-1al8b51"><li class="svelte-1al8b51">Input "password" with salt "user123" produces a unique hash</li> <li class="svelte-1al8b51">The same "password" with salt "user456" produces a completely different hash</li> <li class="svelte-1al8b51">Changing capitalization or adding spaces changes everything</li> <li class="svelte-1al8b51">Longer salts increase uniqueness without slowing computation</li></ul> <h3 class="svelte-1al8b51">Why This Approach Works</h3> <p class="svelte-1al8b51">The simplicity of direct concatenation combined with a strong hash function provides robust protection. Attackers cannot use precomputed tables because each salt creates a new hash space. The client-side implementation ensures the original value never leaves your browser.</p> <h2 class="svelte-1al8b51">FAQ</h2> <details class="svelte-1al8b51"><summary class="svelte-1al8b51">Does the order of value and salt matter?</summary> <p class="svelte-1al8b51">Yes, this tool uses value + salt consistently. Changing order would produce different hashes.</p></details> <details class="svelte-1al8b51"><summary class="svelte-1al8b51">Can I use the same salt for multiple values?</summary> <p class="svelte-1al8b51">Technically yes, but best practice uses unique salts per entry for maximum security.</p></details> <details class="svelte-1al8b51"><summary class="svelte-1al8b51">Are separators needed between value and salt?</summary> <p class="svelte-1al8b51">No, direct concatenation is standard and sufficient when salts are unique.</p></details> <p class="italic-note svelte-1al8b51">Practical salting transforms theoretical security into real-world protection.</p></article></div><!----><!--]--></main> <footer class="position-relative glass border-top py-3 mt-auto svelte-12qhfyh" style="z-index: 1030;"><div class="container d-flex flex-column flex-md-row justify-content-between align-items-center small svelte-12qhfyh"><span class="text-muted svelte-12qhfyh">© 2025 AxelBase Salted Hash Generator</span> <div class="d-flex gap-3 mt-2 mt-md-0 svelte-12qhfyh"><a href="../../privacy" class="footer-link svelte-12qhfyh">Privacy</a> <span class="text-muted svelte-12qhfyh">•</span> <a href="../../terms" class="footer-link svelte-12qhfyh">Terms</a></div></div></footer><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_7k0g54 = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						assets: "/salted-hash-generator"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.DvSCK_O-.js"),
+						import("../../_app/immutable/entry/app.TN8brp7e.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 7],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    </body>
+</html>

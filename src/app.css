@@ -1,0 +1,206 @@
+/* src/app.css */
+
+/* --- Variables (Light Mode Default) --- */
+:root {
+  /* Pearl Gold Palette */
+  --pearl-gold: #705335;
+  --pearl-gold-light: #8c6b4a;
+  --pearl-gold-accent: #c49a6c;
+  
+  /* Backgrounds */
+  --primary-bg: #fdfbf7; /* Warm off-white */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 8px 32px 0 rgba(112, 83, 53, 0.1);
+  
+  /* Text */
+  --color-text-main: #3d342b;
+  --color-text-muted: #75685c;
+  
+  /* Blobs */
+  --blob-color-1: #f3e5d8;
+  --blob-color-2: #e6d3c0;
+
+  /* Inputs */
+  --input-bg: rgba(255, 255, 255, 0.8);
+  
+  /* Dimensions */
+  --radius-lg: 24px;
+  --radius-xl: 40px;
+  
+  /* Bootstrap Overrides */
+  --bs-body-bg: var(--primary-bg);
+  --bs-body-color: var(--color-text-main);
+  --bs-primary: var(--pearl-gold);
+}
+
+/* --- Dark Mode Overrides --- */
+[data-bs-theme="dark"] {
+  --primary-bg: #1a1614; /* Deep dark brown/charcoal */
+  --glass-bg: rgba(36, 30, 26, 0.6); /* Dark Glass */
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  
+  --pearl-gold: #dcbfa6; /* Lighter gold for text contrast */
+  --pearl-gold-light: #fff;
+  
+  --color-text-main: #f0e6dd;
+  --color-text-muted: #a89f96;
+  
+  --blob-color-1: #2d241e;
+  --blob-color-2: #382e26;
+
+  --input-bg: rgba(20, 16, 14, 0.6);
+}
+
+/* --- Global & Reset --- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px; /* Offset for sticky nav */
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+  background: var(--primary-bg);
+  color: var(--color-text-main);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* --- Animated Background Blobs --- */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  width: 70vw;
+  height: 70vw;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(80px);
+  opacity: 0.7;
+  animation: floatBlob 25s infinite alternate ease-in-out;
+  transition: background-color 0.5s ease;
+}
+
+body::before {
+  background: var(--blob-color-1);
+  top: -20%;
+  left: -20%;
+}
+
+body::after {
+  background: var(--blob-color-2);
+  bottom: -20%;
+  right: -20%;
+  animation-delay: -12s;
+}
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, 50px) scale(1.1); }
+}
+
+main {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Glassmorphism Utilities --- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: var(--color-text-main);
+  transition: all 0.3s ease;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-lg);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Inputs & Form Elements --- */
+.form-control {
+  background-color: var(--input-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--color-text-main) !important;
+  border-radius: 15px;
+  padding: 0.8rem 1rem;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 0.25rem rgba(112, 83, 53, 0.25);
+  border-color: var(--pearl-gold) !important;
+}
+
+.form-control::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+/* --- Buttons --- */
+.btn {
+  border-radius: 50px !important;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.btn-primary {
+  background-color: #705335; /* Keep base gold for buttons */
+  border-color: #705335;
+  color: white;
+  box-shadow: 0 4px 15px rgba(112, 83, 53, 0.3);
+}
+
+.btn-primary:hover {
+  background-color: #8c6b4a;
+  border-color: #8c6b4a;
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(112, 83, 53, 0.4);
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5 {
+  color: var(--pearl-gold);
+  font-weight: 700;
+}
+
+a {
+  text-decoration: none;
+  color: var(--pearl-gold);
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: var(--pearl-gold-light);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--pearl-gold);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
