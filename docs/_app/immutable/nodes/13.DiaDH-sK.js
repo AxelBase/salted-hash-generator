@@ -1,4 +1,4 @@
-import{f as u,a as r}from"../chunks/lKDEWWev.js";import"../chunks/Bsvr4MW9.js";import{a1 as o,a5 as m,a0 as y,a6 as f,a7 as g,a8 as s,a3 as i,a4 as l}from"../chunks/BWXEKtp-.js";import{h as b}from"../chunks/Dt3W20dU.js";import{s as n}from"../chunks/C0QPEAEh.js";import{b as c}from"../chunks/Ci5A-EHY.js";const T=!0,G=Object.freeze(Object.defineProperty({__proto__:null,prerender:T},Symbol.toStringTag,{value:"Module"}));var w=u(`<meta name="description" content="Review
+import{f as u,a}from"../chunks/Cj4n0whI.js";import"../chunks/CztPAsFS.js";import{Q as o,U as m,P as y,V as f,$ as g,W as s,S as i,T as l}from"../chunks/Bx-OLMSZ.js";import{h as b}from"../chunks/cZHCN94Y.js";import{s as n}from"../chunks/BaT9wGIV.js";import{b as c}from"../chunks/BuE9H1ku.js";const T=!0,G=Object.freeze(Object.defineProperty({__proto__:null,prerender:T},Symbol.toStringTag,{value:"Module"}));var w=u(`<meta name="description" content="Review
 the Terms and Conditions for using the AxelBase Salted Hash Generator, a free
 client-side utility."/> <meta name="robots" content="index,
 follow"/> <meta property="og:title" content="Terms
@@ -48,5 +48,5 @@ to the Tool at any time without notice.</p> <h2 class="svelte-1e0rsuc">9. Govern
 governed by the laws of the jurisdiction in which AxelBase operates, without
 regard to conflict of law principles.</p> <h2 class="svelte-1e0rsuc">10. Contact</h2> <p class="svelte-1e0rsuc">Questions about these
 Terms should be directed to our GitHub repository issues page.</p> <p class="italic-note svelte-1e0rsuc">Thank
-you for using the AxelBase Salted Hash Generator responsibly.</p></article></div>`);function W(p){var e=x();b("1e0rsuc",h=>{var a=w(),v=m(y(a),8);s(4),o(()=>n(v,"content",`${c??""}/terms`)),f(()=>{g.title=`Terms and Conditions | AxelBase –\r
-Salted Hash Generator`}),r(h,a)});var t=i(e),d=i(t);s(4),l(t),s(2),l(e),o(()=>n(d,"href",`${c??""}/`)),r(p,e)}export{W as component,G as universal};
+you for using the AxelBase Salted Hash Generator responsibly.</p></article></div>`);function W(p){var e=x();b("1e0rsuc",h=>{var r=w(),v=m(y(r),8);s(4),o(()=>n(v,"content",`${c??""}/terms`)),f(()=>{g.title=`Terms and Conditions | AxelBase –\r
+Salted Hash Generator`}),a(h,r)});var t=i(e),d=i(t);s(4),l(t),s(2),l(e),o(()=>n(d,"href",`${c??""}/`)),a(p,e)}export{W as component,G as universal};

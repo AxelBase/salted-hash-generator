@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://axelbase.github.io/salted-hash-generator/sitemap.xml
+Sitemap: https://salted-hash-generator.vercel.app/sitemap.xml

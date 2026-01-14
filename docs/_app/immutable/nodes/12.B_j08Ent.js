@@ -1,4 +1,4 @@
-import{f as d,a as o}from"../chunks/lKDEWWev.js";import"../chunks/Bsvr4MW9.js";import{a1 as r,a5 as f,a0 as u,a6 as g,a7 as m,a8 as s,a3 as l,a4 as n}from"../chunks/BWXEKtp-.js";import{h as k}from"../chunks/Dt3W20dU.js";import{s as i}from"../chunks/C0QPEAEh.js";import{b as c}from"../chunks/Ci5A-EHY.js";const z=!0,_=Object.freeze(Object.defineProperty({__proto__:null,prerender:z},Symbol.toStringTag,{value:"Module"}));var b=d(`<meta name="description" content="Read
+import{f as d,a}from"../chunks/Cj4n0whI.js";import"../chunks/CztPAsFS.js";import{Q as r,U as f,P as u,V as g,$ as m,W as s,S as l,T as n}from"../chunks/Bx-OLMSZ.js";import{h as k}from"../chunks/cZHCN94Y.js";import{s as i}from"../chunks/BaT9wGIV.js";import{b as c}from"../chunks/BuE9H1ku.js";const z=!0,_=Object.freeze(Object.defineProperty({__proto__:null,prerender:z},Symbol.toStringTag,{value:"Module"}));var b=d(`<meta name="description" content="Read
 our Privacy Policy for the AxelBase Salted Hash Generator – a fully client-side
 tool that collects no data and processes everything in your browser."/> <meta name="robots" content="index,
 follow"/> <meta property="og:title" content="Privacy
@@ -57,5 +57,5 @@ update this Privacy Policy. Changes will be reflected here with a new effective
 date.</p> <h2 class="svelte-7ke6fz">10. Contact</h2> <p class="svelte-7ke6fz">For questions about
 this policy, please open an issue on our GitHub repository.</p> <p class="italic-note svelte-7ke6fz">Your
 privacy is our priority – <strong>no data collection means complete peace
-of mind</strong> when generating salted hashes.</p></article></div>`);function H(p){var e=w();k("7ke6fz",y=>{var a=b(),v=f(u(a),8);s(4),r(()=>i(v,"content",`${c??""}/privacy`)),g(()=>{m.title=`Privacy Policy | AxelBase –\r
-Salted Hash Generator`}),o(y,a)});var t=l(e),h=l(t);s(4),n(t),s(2),n(e),r(()=>i(h,"href",`${c??""}/`)),o(p,e)}export{H as component,_ as universal};
+of mind</strong> when generating salted hashes.</p></article></div>`);function W(p){var e=w();k("7ke6fz",y=>{var o=b(),v=f(u(o),8);s(4),r(()=>i(v,"content",`${c??""}/privacy`)),g(()=>{m.title=`Privacy Policy | AxelBase –\r
+Salted Hash Generator`}),a(y,o)});var t=l(e),h=l(t);s(4),n(t),s(2),n(e),r(()=>i(h,"href",`${c??""}/`)),a(p,e)}export{W as component,_ as universal};
